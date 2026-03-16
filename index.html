@@ -27,6 +27,7 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">☾</button>
     </div>
   </header>
 
@@ -73,27 +74,28 @@
             AI Researcher @ <a href="https://aleph-alpha.com">Aleph Alpha</a> · Generative AI
           </p>
           <p>
-            I am an AI Researcher at Aleph Alpha, where I work on
-            discrete diffusion language models, quantization, and pretraining
-            LLMs.
-
-            Previously, I completed my PhD at Ludwig-Maximilians University of Munich,
-            focusing on the theoretical foundations and applications of
-            geometric deep learning. My research encompasses topics such as the
-            generalization abilities and expressivity of graph neural networks,
-            as well as the applications of graph neural ODEs in graph
-            representational learning. My PhD work was supported by the
+            I am an AI Researcher at Aleph Alpha, where I work on pretraining LLMs,
+            discrete diffusion language models, and quantization.
+          </p>
+          <p>
+            Before joining Aleph Alpha, I completed my PhD at
+            Ludwig-Maximilians University of Munich, where I focused on the
+            theoretical foundations and applications of geometric deep
+            learning. My research covered the generalization abilities and
+            expressivity of graph neural networks, as well as applications of
+            graph neural ODEs in graph representational learning. My PhD was
+            supported by the
             <a
               href="https://www.simonsfoundation.org/grant/nsf-simons-research-collaborations-on-the-mathematical-and-scientific-foundations-of-deep-learning/"
               >NSF-Simons Research Collaborations</a
             >, known as MoDL.
           </p>
           <p>
-            Previously, I completed my MS in Mathematics at the Technical
-            University of Berlin, writing my thesis on the transferability of
-            graph neural networks under the guidance of Prof. Dr. Gitta
-            Kutyniok. I also hold a BS in Mathematics from the University of
-            Heidelberg, with a minor in Economics.
+            Prior to that, I completed my MS in Mathematics at the Technical
+            University of Berlin, where I wrote my thesis on the
+            transferability of graph neural networks under the guidance of
+            Prof. Dr. Gitta Kutyniok. I also hold a BS in Mathematics from
+            the University of Heidelberg, with a minor in Economics.
           </p>
         </div>
       </div>
@@ -565,8 +567,8 @@
         Feel free to reach out via email or connect on social media.
       </p>
       <div class="social-icons">
-        <a href="mailto:sohir.maskey@aleph-alpha-research"
-          ><i class="fas fa-envelope"></i> sohir.maskey@aleph-alpha-research</a
+        <a href="mailto:sohir.maskey@aleph-alpha-research.com"
+          ><i class="fas fa-envelope"></i> sohir.maskey@aleph-alpha-research.com</a
         >
       </div>
     </section>
@@ -575,5 +577,28 @@
   <footer>
     <p>&copy; 2026 Sohir Maskey</p>
   </footer>
+
+  <script>
+    (function() {
+      var toggle = document.getElementById('theme-toggle');
+      var stored = localStorage.getItem('theme');
+      if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        toggle.textContent = '\u2600';
+      }
+      toggle.addEventListener('click', function() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          toggle.textContent = '\u263E';
+          localStorage.setItem('theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          toggle.textContent = '\u2600';
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
