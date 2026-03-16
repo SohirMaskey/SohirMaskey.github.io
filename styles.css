@@ -241,10 +241,10 @@ section h2 {
 }
 
 .publication-img {
-  width: 90px;
-  height: 90px;
+  width: 120px;
+  height: 80px;
   border-radius: 8px;
-  object-fit: contain;
+  object-fit: cover;
   background-color: var(--pub-img-bg);
   flex-shrink: 0;
 }
@@ -489,8 +489,8 @@ footer {
   }
 
   .publication-img {
-    width: 70px;
-    height: 70px;
+    width: 100px;
+    height: 68px;
     margin: 0;
   }
 
